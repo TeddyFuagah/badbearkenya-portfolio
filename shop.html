@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BadBearKenya | Shop</title>
+    <link rel="stylesheet" href="shop.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="statics/logo.png" type="image/png" sizes="192x192">
+</head>
+<body>
+<header class="nav">
+    <a href="index.html" class="logo"><img src="statics/logo.png" alt="BadBearKenya Logo" style="height: 70px; width: auto;"></a>
+    <div class="nav-right">
+        <button id="cart-btn" aria-label="Open cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </button>
+    </div>
+</header>
+<main>
+    <section class="shop-hero">
+        <div class="shop-hero-inner">
+            <p class="eyebrow">BadBearKenya Studio</p>
+            <h1>Modern merch, beats, and VST packs for creators.</h1>
+            <p>Shop premium products built for musicians, producers, and artists. Discover hoodies, custom beats, sound packs, and plugin presets designed to level up your brand.</p>
+            <div class="hero-badges">
+                <span class="badge">Merch</span>
+                <span class="badge">Beats</span>
+                <span class="badge">VSTs</span>
+                <span class="badge">Instant Delivery</span>
+            </div>
+            <div class="cta-group">
+                <a href="#products">Browse Store</a>
+                <button type="button" onclick="document.getElementById('cart').classList.toggle('active')">Open Cart</button>
+            </div>
+        </div>
+        <div class="shop-meta">
+            <div>
+                <strong>6+</strong>
+                <span>Custom products</span>
+            </div>
+            <div>
+                <strong>3 categories</strong>
+                <span>Merch, Beats, VST</span>
+            </div>
+            <div>
+                <strong>Fast support</strong>
+                <span>Contact anytime</span>
+            </div>
+        </div>
+    </section>
+    <section class="filters" id="products">
+        <button class="filter-button active" data-category="all">All</button>
+        <button class="filter-button" data-category="merch">Merch</button>
+        <button class="filter-button" data-category="beats">Beats</button>
+        <button class="filter-button" data-category="vst">VST</button>
+    </section>
+    <section class="products">
+        <article class="product-card" data-category="merch">
+            <img src="statics/Hoodiee.jpg" alt="BadBear Hoodie">
+            <div class="product-card-content">
+                <span class="category-pill"><i class="fas fa-tshirt"></i>Merch</span>
+                <h3>BadBear Signature Hoodie</h3>
+                <p>Premium hoodie with original BadBearKenya branding.</p>
+                <div class="price-row">
+                    <span>KES 2200</span>
+                    <button class="product-add" data-name="BadBear Signature Hoodie" data-price="2200">Add to Cart</button>
+                </div>
+            </div>
+        </article>
+        <article class="product-card" data-category="merch">
+            <img src="statics/BACK THEN ME.jpg" alt="BadBear Snapback Cap">
+            <div class="product-card-content">
+                <span class="category-pill"><i class="fas fa-hat-cowboy"></i>Merch</span>
+                <h3>Limited Snapback Cap</h3>
+                <p>Streetwear cap for fans and creators.</p>
+                <div class="price-row">
+                    <span>KES 1200</span>
+                    <button class="product-add" data-name="Limited Snapback Cap" data-price="1200">Add to Cart</button>
+                </div>
+            </div>
+        </article>
+        <article class="product-card" data-category="beats">
+            <img src="statics/son.jpg" alt="Beat Pack Vol.1">
+            <div class="product-card-content">
+                <span class="category-pill"><i class="fas fa-music"></i>Beats</span>
+                <h3>DrumKit Pack Vol.1</h3>
+                <p>High-energy loops, melodies, and drums ready for your next hit.</p>
+                <div class="price-row">
+                    <span>KES 500</span>
+                    <button class="product-add" data-name="DrumKit Pack Vol.1" data-price="500">Add to Cart</button>
+                </div>
+            </div>
+        </article>
+        <article class="product-card" data-category="beats">
+            <img src="statics/BACK THEN ME.jpg" alt="Custom Beat">
+            <div class="product-card-content">
+                <span class="category-pill"><i class="fas fa-record-vinyl"></i>Beats</span>
+                <h3>Custom Beat</h3>
+                <p>Tailored beat creation for your project or brand.</p>
+                <div class="price-row">
+                    <span>KES 3000</span>
+                    <button class="product-add" data-name="Custom Beat" data-price="3000">Add to Cart</button>
+                </div>
+            </div>
+        </article>
+        <article class="product-card" data-category="vst">
+            <img src="statics/screen.jpg" alt="Serum Preset Pack">
+            <div class="product-card-content">
+                <span class="category-pill"><i class="fas fa-plug"></i>VST</span>
+                <h3>Mix Preset Pack</h3>
+                <p>Unique sound design presets for modern production.</p>
+                <div class="price-row">
+                    <span>KES 900</span>
+                    <button class="product-add" data-name="Mix Preset Pack" data-price="900">Add to Cart</button>
+                </div>
+            </div>
+        </article>
+        <article class="product-card" data-category="vst">
+            <img src="statics/son.jpg" alt="Mix Toolkit VST">
+            <div class="product-card-content">
+                <span class="category-pill"><i class="fas fa-sliders-h"></i>VST</span>
+                <h3>Beat Toolkit</h3>
+                <p>Essential tools and Drums for polished Beats.</p>
+                <div class="price-row">
+                    <span>KES 1100</span>
+                    <button class="product-add" data-name="Beat Toolkit" data-price="1100">Add to Cart</button>
+                </div>
+            </div>
+        </article>
+    </section>
+</main>
+<div class="cart" id="cart">
+    <button class="cart-close" id="cart-close" aria-label="Close cart"><i class="fas fa-times"></i></button>
+    <h2>Your Cart</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-summary">
+        <h3>Total <span>KES <span id="total">0</span></span></h3>
+        <button id="checkout-btn" type="button">Checkout</button>
+        <p class="cart-empty" id="cart-empty">Add items from the store to see them here.</p>
+    </div>
+</div>
+<script src="shop.js"></script>
+</body>
+</html>
