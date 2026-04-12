@@ -19,7 +19,28 @@ document.querySelectorAll(".site-nav a[href^='#']").forEach((link) => {
     event.preventDefault();
     const target = document.querySelector(link.getAttribute("href"));
     target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelector(".site-nav")?.classList.remove("open");
+    document.querySelector(".nav-toggle")?.setAttribute("aria-expanded", "false");
   });
+});
+
+const navToggle = document.querySelector(".nav-toggle");
+const siteNav = document.querySelector(".site-nav");
+navToggle?.addEventListener("click", () => {
+  const isOpen = siteNav.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded", isOpen.toString());
+});
+
+let lastScrollY = window.pageYOffset;
+const header = document.querySelector("header");
+window.addEventListener("scroll", () => {
+  const currentScroll = window.pageYOffset;
+  if (currentScroll > lastScrollY && currentScroll > 90) {
+    header?.classList.add("hidden");
+  } else {
+    header?.classList.remove("hidden");
+  }
+  lastScrollY = currentScroll;
 });
 
 const sectionLinkObserver = new IntersectionObserver(
