@@ -86,4 +86,28 @@ filterButtons.forEach((button) => {
   button.addEventListener('click', () => setFilter(button.dataset.category));
 });
 
-updateCart();
+// Ad Popup
+document.addEventListener('DOMContentLoaded', () => {
+  const adPopup = document.getElementById('ad-popup');
+  const closeBtn = document.getElementById('close-ad');
+
+  // Show popup on load
+  adPopup.classList.add('active');
+
+  // Close on button click
+  closeBtn.addEventListener('click', () => {
+    adPopup.classList.remove('active');
+  });
+
+  // Close on outside click
+  adPopup.addEventListener('click', (e) => {
+    if (e.target === adPopup) {
+      adPopup.classList.remove('active');
+    }
+  });
+
+  // Auto close after 10 seconds
+  setTimeout(() => {
+    adPopup.classList.remove('active');
+  }, 10000);
+});
